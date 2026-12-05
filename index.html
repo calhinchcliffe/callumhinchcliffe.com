@@ -8,7 +8,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#091b20;color:#ecf4ed;font:16px/1.45 system-ui,sans-serif}main{width:min(1080px,100%);margin:auto;padding:clamp(16px,4vw,54px)}header,article,.bar,.controls,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #355054;padding-bottom:16px}.brand,.tag,dt,small,.status{font:600 .82rem/1.5 ui-monospace,monospace;letter-spacing:.045em}.brand{color:#9ee6d3}.intro{margin:26px 0 18px}h1{font:normal clamp(52px,9vw,104px)/.98 Georgia,serif;letter-spacing:-.065em;margin:0 0 12px}.intro p{margin:0;color:#cbdad5}.bar{margin:16px 0}button,input{font:inherit;border-radius:6px;padding:.55em .8em}button{border:1px solid #577170;color:#f3f4e9;background:#193539;cursor:pointer}button:hover{background:#29494b}button:focus-visible,input:focus-visible{outline:3px solid #ffaa79}.primary{background:#acf0ce;color:#132d2c;border-color:#acf0ce;font-weight:700}.primary:hover{background:#cbffe1}button:disabled{opacity:.5;cursor:default}input{width:8em;background:#0d252a;border:1px solid #577170;color:#fff;text-transform:uppercase}.status{color:#ffd29f;margin:12px 0;min-height:1.5em}.chart{background:#102a30;border:1px solid #3b5557;border-radius:12px;overflow:hidden}.metrics{display:flex;justify-content:space-around;gap:8px;padding:12px;background:#142f34;text-align:center}.metrics b{display:block;font-size:1.18rem}small,summary,.tag{color:#aec7bd}canvas{width:100%;display:block;touch-action:manipulation}.controls{justify-content:space-between;margin:14px 0}.pad{display:grid;gap:4px;grid-template-columns:repeat(3,42px)}.pad button{padding:.25em;font-size:18px}.pad :first-child{grid-column:2}.pad :nth-child(2){grid-column:1}.hint{flex:1;min-width:170px}details{border-top:1px solid #355054;padding:14px 0}summary{cursor:pointer;font-weight:700}li{margin:6px 0}footer{margin-top:26px;color:#99ada8;font-size:.85rem}button[hidden],div[hidden]{display:none}.status:empty{display:none}@media(max-width:550px){main{padding:14px}.intro{margin:18px 0}.metrics{padding:6px}.bar{gap:7px}h1{font-size:56px}}
 </style>
-<script defer src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/mqtt@5.10.4/dist/mqtt.min.js"></script>
 </head>
 <body><main><header><span class="brand">◈ &nbsp; CALLUM HINCHCLIFFE</span><span class="tag">2-PLAYER CO-OP</span></header>
 <div class="intro"><h1>Soundings</h1><p>Dive in pairs. Salvage the wreck. Bring both divers home.</p></div>
@@ -37,7 +37,7 @@ const maps=[
  ['..o..#..o..R.','...#...~..#..','..~#.B..#....','.....#..#..o.','...#.~..o....','..o#...#..~R.','.....B...o...']
 ];
 const quota=[4,5,6];
-let s=null,seat=0,peer=null,wire=null,isHost=false,room='',generation=0,lastMove=[0,0],clock=0,lastFrame=0,roomTimer;
+let s=null,seat=0,peer=null,wire=null,isHost=false,room='',generation=0,lastMove=[0,0],clock=0,roomTimer;
 function level(n){const cells=maps[n].join('').split('');return {n,cells,pos:docks.slice(),bag:[0,0],points:0,air:100,elapsed:0,phase:'playing',msg:'Wreck '+(n+1)+' · bring home '+quota[n]+' salvage.'}}
 function vent(i){return (s.elapsed+i*0.37)%8}
 function operate(p,cmd){
@@ -92,33 +92,53 @@ function draw(){
 const preview=level(0);draw();
 const prefix='ch-soundings-v1-',alphabet='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 function message(v){$('status').textContent=v}
-function reset(note){generation++;clearTimeout(roomTimer);const old=peer;peer=null;wire=null;s=null;old?.destroy();seat=0;room='';for(const id of ['host','join','code'])$(id).hidden=false;
+function reset(note){generation++;clearTimeout(roomTimer);const old=peer;peer=null;wire=null;s=null;old?.end(true);seat=0;room='';for(const id of ['host','join','code'])$(id).hidden=false;
  $('copy').hidden=$('leave').hidden=true;$('act').disabled=true;$('actionHint').textContent='Meet at a gold relic to lift it together.';message(note);draw()}
 function startSession(host){
  const requested=$('code').value.trim().toUpperCase();if(!host&&!/^[A-Z2-9]{6}$/.test(requested)){message('Enter the six-character room code.');return}
- if(typeof Peer==='undefined'){message('The connection service could not load. Refresh and try again.');return}
+ if(typeof mqtt==='undefined'){message('The connection service could not load. Refresh and try again.');return}
  reset('Opening the dive channel…');isHost=host;seat=host?0:1;
  room=host?Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>alphabet[x%alphabet.length]).join(''):requested;
  const gen=generation,valid=()=>gen===generation;
- for(const id of ['host','join','code'])$(id).hidden=true;$('leave').hidden=false;
- const instance=new Peer(host?prefix+room:undefined);peer=instance;
- const timeout=()=>{clearTimeout(roomTimer);roomTimer=setTimeout(()=>{if(valid())reset('Could not connect. Check the code and network, then try again.')},25000)};
- timeout();
- function bind(c){if(!valid()||wire){c.close();return}wire=c;
- c.on('open',()=>{if(!valid())return;clearTimeout(roomTimer);message('Room '+room+' · You are diver '+(host?'A (mint)':'B (coral)'));if(host){s=level(0);clock=performance.now();c.send({state:s})}draw()});
- c.on('data',data=>{if(!valid()||!data||typeof data!=='object')return;
- if(host){if(data.cmd==='again'&&s&&s.phase!=='playing'){s=level(0);clock=performance.now()}else operate(1,data.cmd);if(s&&c.open)c.send({state:s})}
- else if(data.state&&Array.isArray(data.state.cells)&&data.state.cells.length===W*H){s=data.state}draw()});
- c.on('close',()=>{if(valid())reset('Partner disconnected. Create or join a new dive.')});
- c.on('error',()=>{if(valid())reset('The dive connection was lost. Please reconnect.')})}
- instance.on('open',()=>{if(!valid())return;if(host){clearTimeout(roomTimer);$('copy').hidden=false;message('Room '+room+' · waiting for your partner. Share the code or copy the invite.')}else{bind(instance.connect(prefix+room,{reliable:true}));timeout()}});
- instance.on('connection',c=>{if(host)bind(c);else c.close()});
- instance.on('error',e=>{if(valid())reset(e.type==='peer-unavailable'?'Room unavailable. Check the code and keep the host page open.':'Connection failed ('+e.type+'). Please try another dive or network.')});
+ const id=crypto.randomUUID(),topic='soundings-ch/v2/'+room,role=host?'host':'guest',other=host?'guest':'host';
+ let partner='',lastSeen=Date.now(),beat;
+ for(const key of ['host','join','code'])$(key).hidden=true;$('leave').hidden=false;
+ const client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'snd'+id.slice(0,18),reconnectPeriod:0,connectTimeout:12000,keepalive:20,
+ will:{topic:topic+'/'+role,payload:JSON.stringify({id,bye:true}),qos:0,retain:false}});
+ peer=client;
+ const send=(data,to=partner)=>{if(valid()&&client.connected)client.publish(topic+'/'+role,JSON.stringify({id,to,...data}),{qos:0,retain:false})};
+ const stop=msg=>{if(valid()){clearInterval(beat);reset(msg)}};
+ roomTimer=setTimeout(()=>stop('Could not reach a partner. Check the room code and try again.'),24000);
+ function paired(sender){partner=sender;lastSeen=Date.now();clearTimeout(roomTimer);
+ wire={open:true,send};message('Room '+room+' · You are diver '+(host?'A (mint)':'B (coral)'));draw()}
+ client.on('connect',()=>client.subscribe(topic+'/'+other,{qos:0},err=>{
+  if(!valid())return;if(err){stop('Could not open the dive channel.');return}
+  if(host){clearTimeout(roomTimer);$('copy').hidden=false;message('Room '+room+' · waiting for your partner. Share the code or copy the invite.')}
+  else send({hello:true});
+  beat=setInterval(()=>{if(!valid()){clearInterval(beat);return}
+   if(partner&&Date.now()-lastSeen>30000){stop('Partner disconnected. Create or join a new dive.');return}
+   if(partner)send({ping:true});else if(!host)send({hello:true})},2000)
+ }));
+ client.on('message',(_,buf)=>{if(!valid()||buf.length>5000)return;let d;try{d=JSON.parse(buf.toString())}catch{return}
+  if(!d||typeof d.id!=='string'||d.id===id||(d.to&&d.to!==id))return;
+  if(host&&d.hello){
+   if(partner&&partner!==d.id){send({full:true},d.id);return}
+   if(!partner){s=level(0);clock=performance.now();paired(d.id)}send({welcome:true,state:s});return}
+  if(!host&&!partner&&d.full){stop('This dive already has two players.');return}
+  if(!host&&!partner&&d.welcome&&d.to===id&&d.state){paired(d.id)}
+  if(!partner||d.id!==partner)return;lastSeen=Date.now();
+  if(d.bye){stop('Partner left the dive. Create or join another room.');return}
+  if(host&&typeof d.cmd==='string'){if(d.cmd==='again'&&s.phase!=='playing'){s=level(0);clock=performance.now()}else operate(1,d.cmd);send({state:s})}
+  else if(!host&&d.state&&Array.isArray(d.state.cells)&&d.state.cells.length===W*H){s=d.state}
+  draw()
+ });
+ client.on('error',()=>stop('The relay could not connect. Try again or switch networks.'));
+ client.on('close',()=>stop('The relay disconnected. Create or join a new dive.'));
 }
 function command(cmd){if(!s||!wire?.open)return;if(cmd==='act'&&s.phase!=='playing')cmd='again';
  if(isHost){if(cmd==='again'){s=level(0);clock=performance.now()}else operate(0,cmd);wire.send({state:s});draw()}else wire.send({cmd})}
 $('host').onclick=()=>startSession(true);$('join').onclick=()=>startSession(false);$('code').onkeydown=e=>{if(e.key==='Enter')startSession(false)};
-$('leave').onclick=()=>reset('You left the dive. Create or join another room.');
+$('leave').onclick=()=>{wire?.send({bye:true});reset('You left the dive. Create or join another room.')};
 $('copy').onclick=async()=>{const u=new URL(location.href);u.hash='dive='+room;u.search='';try{await navigator.clipboard.writeText(u.href);message('Invite copied · room '+room)}catch{message('Share room code '+room+' with your partner.')}};
 $('act').onclick=()=>command('act');document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>command(b.dataset.dir));
 const keys={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',' ':'act'};

@@ -1,149 +1,16 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Soundings · Callum Hinchcliffe</title>
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA81BMVEUAAAC4UqnbfTnlbp7t10j2ujrxo1na25Dv3V747in1ki7pXiPpb2TslIvTX+Hj2YaLvzDZ4iDy5w721TP4ygXVLQixHGePEodoJLi2YNWnLtKvF76732ShvDPV1w/2cwjQDQyXAxS1DQ/gKFHpHCtzCW2KCLiRRt/XB9jhEuTL6iz1TwTuMATnEgPaBwTSCSvlIcSXCdKvBNSX1hvw1Av5lQdxCZF0Cq2y1A75uAuTAi6OD1FUA3dyAi9WAkxTBpD5qAKxBCew2hl3ARlpBFRrkwZ8B9A7BJ48B33QLCqcUNxkIdPvUPC3LTSZZdvPbobDj6g86qZVAAAAAXRSTlMAQObYZgAAAgdJREFUOMvNktmSmkAUhhtFXEBnxEZwYxFFBIUBBVRQ0LhEHXXe/2ly2qksF0mu53QXRdX5+j8rQl/GqJ8/uX/4c3lEF+Aghv4rUCgwxVK5XGFZjmOqRI96atae3xf6tV7mG40GLrEsK7BctdqkRKlVQ1S71QGgWOz2ZL5cURRQULW+PtDznaHRHqGOOTYR1e12LfkJ2JPJ1NE01R28iaLhiaI/BmBmWVZ9jjEOwOsQwHXdphhGHphpmoi25EUdB8EymDjE+n13tYqHSWgQYPyGehY/n+NloAiCMHVUR1W11XqTJEmaRhCig2YLHi+XWaDYgg0xHHWraQRISRCfADsZZ1kW2JAiPFdVV/u23g9TAAzP90V0WMj8HBOF6ZQA7lZb70EfJAzfO6boQPwYZ1DkJwACm02Snk6p4ZumTxTmmCcSgqP2+wIoQBH776c0OkISJkkSFCBLkgMgZ3W7jUkNSWQYhkcAWf70k0YK6vmsxfEwjKIwDUXRJGXWIUagTGww4ey6+jbei3F4jCKjM4ZGzXY7AGAQdiVQzjoAui5KF+l6bBvtd+gDOvTqDQZGyTIVhrsN3BuXv7Tu0vXqtQEYwbhfaZphsiXDFHK5eMDddOpyuY+up+sd1Vq/Vo6mS7BKj8eDyz2QdKlR0ml0R+jx59rBvlafFxHXXXq+bP4GPv6/7l/afgBjq1pgifRiSgAAAABJRU5ErkJggg==">
-<style>
-*{box-sizing:border-box}body{margin:0;background:#091b20;color:#ecf4ed;font:16px/1.45 system-ui,sans-serif}main{width:min(1080px,100%);margin:auto;padding:clamp(16px,4vw,54px)}header,article,.bar,.controls,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #355054;padding-bottom:16px}.brand,.tag,dt,small,.status{font:600 .82rem/1.5 ui-monospace,monospace;letter-spacing:.045em}.brand{color:#9ee6d3}.intro{margin:26px 0 18px}h1{font:normal clamp(52px,9vw,104px)/.98 Georgia,serif;letter-spacing:-.065em;margin:0 0 12px}.intro p{margin:0;color:#cbdad5}.bar{margin:16px 0}button,input{font:inherit;border-radius:6px;padding:.55em .8em}button{border:1px solid #577170;color:#f3f4e9;background:#193539;cursor:pointer}button:hover{background:#29494b}button:focus-visible,input:focus-visible{outline:3px solid #ffaa79}.primary{background:#acf0ce;color:#132d2c;border-color:#acf0ce;font-weight:700}.primary:hover{background:#cbffe1}button:disabled{opacity:.5;cursor:default}input{width:8em;background:#0d252a;border:1px solid #577170;color:#fff;text-transform:uppercase}.status{color:#ffd29f;margin:12px 0;min-height:1.5em}.chart{background:#102a30;border:1px solid #3b5557;border-radius:12px;overflow:hidden}.metrics{display:flex;justify-content:space-around;gap:8px;padding:12px;background:#142f34;text-align:center}.metrics b{display:block;font-size:1.18rem}small,summary,.tag{color:#aec7bd}canvas{width:100%;display:block;touch-action:manipulation}.controls{justify-content:space-between;margin:14px 0}.pad{display:grid;gap:4px;grid-template-columns:repeat(3,42px)}.pad button{padding:.25em;font-size:18px}.pad :first-child{grid-column:2}.pad :nth-child(2){grid-column:1}.hint{flex:1;min-width:170px}details{border-top:1px solid #355054;padding:14px 0}summary{cursor:pointer;font-weight:700}li{margin:6px 0}footer{margin-top:26px;color:#99ada8;font-size:.85rem}button[hidden],div[hidden]{display:none}.status:empty{display:none}@media(max-width:550px){main{padding:14px}.intro{margin:18px 0}.metrics{padding:6px}.bar{gap:7px}h1{font-size:56px}}
-</style>
-<script defer src="https://cdn.jsdelivr.net/npm/mqtt@5.10.4/dist/mqtt.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Callum Hinchcliffe</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA81BMVEUAAAC4UqnbfTnlbp7t10j2ujrxo1na25Dv3V747in1ki7pXiPpb2TslIvTX+Hj2YaLvzDZ4iDy5w721TP4ygXVLQixHGePEodoJLi2YNWnLtKvF76732ShvDPV1w/2cwjQDQyXAxS1DQ/gKFHpHCtzCW2KCLiRRt/XB9jhEuTL6iz1TwTuMATnEgPaBwTSCSvlIcSXCdKvBNSX1hvw1Av5lQdxCZF0Cq2y1A75uAuTAi6OD1FUA3dyAi9WAkxTBpD5qAKxBCew2hl3ARlpBFRrkwZ8B9A7BJ48B33QLCqcUNxkIdPvUPC3LTSZZdvPbobDj6g86qZVAAAAAXRSTlMAQObYZgAAAgdJREFUOMvNktmSmkAUhhtFXEBnxEZwYxFFBIUBBVRQ0LhEHXXe/2ly2qksF0mu53QXRdX5+j8rQl/GqJ8/uX/4c3lEF+Aghv4rUCgwxVK5XGFZjmOqRI96atae3xf6tV7mG40GLrEsK7BctdqkRKlVQ1S71QGgWOz2ZL5cURRQULW+PtDznaHRHqGOOTYR1e12LfkJ2JPJ1NE01R28iaLhiaI/BmBmWVZ9jjEOwOsQwHXdphhGHphpmoi25EUdB8EymDjE+n13tYqHSWgQYPyGehY/n+NloAiCMHVUR1W11XqTJEmaRhCig2YLHi+XWaDYgg0xHHWraQRISRCfADsZZ1kW2JAiPFdVV/u23g9TAAzP90V0WMj8HBOF6ZQA7lZb70EfJAzfO6boQPwYZ1DkJwACm02Snk6p4ZumTxTmmCcSgqP2+wIoQBH776c0OkISJkkSFCBLkgMgZ3W7jUkNSWQYhkcAWf70k0YK6vmsxfEwjKIwDUXRJGXWIUagTGww4ey6+jbei3F4jCKjM4ZGzXY7AGAQdiVQzjoAui5KF+l6bBvtd+gDOvTqDQZGyTIVhrsN3BuXv7Tu0vXqtQEYwbhfaZphsiXDFHK5eMDddOpyuY+up+sd1Vq/Vo6mS7BKj8eDyz2QdKlR0ml0R+jx59rBvlafFxHXXXq+bP4GPv6/7l/afgBjq1pgifRiSgAAAABJRU5ErkJggg==">
+  <style>
+    body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #f5f8ff; color: #172b51; }
+    h1 { margin: 1rem; font: 600 clamp(3rem, 9vw, 8rem)/1.1 system-ui, sans-serif; letter-spacing: -0.06em; }
+  </style>
 </head>
-<body><main><header><span class="brand">◈ &nbsp; CALLUM HINCHCLIFFE</span><span class="tag">2-PLAYER CO-OP</span></header>
-<div class="intro"><h1>Soundings</h1><p>Dive in pairs. Salvage the wreck. Bring both divers home.</p></div>
-<div class="bar"><button id="host" class="primary">Create dive</button><input id="code" maxlength="6" placeholder="Room code" aria-label="Six-character room code" autocomplete="off"><button id="join">Join dive</button><button id="copy" hidden>Copy invite</button><button id="leave" hidden>Leave dive</button></div>
-<p id="status" class="status" role="status">Create a dive and share its code with your partner.</p>
-<div class="chart"><div class="metrics"><div><small>DIVE</small><b id="depth">1 / 3</b></div><div><small>AIR</small><b id="air">100%</b></div><div><small>BANKED</small><b id="score">0 / 4</b></div><div><small>YOUR CARGO</small><b id="cargo">0 / 3</b></div></div>
-<canvas id="sea" width="840" height="456" aria-label="Live wreck chart. Use arrow keys or the direction buttons to swim."></canvas></div>
-<div class="controls"><div class="hint"><b id="actionHint">Meet at a gold relic to lift it together.</b><br><small>WASD / arrows to swim · Space to dive or bank</small></div><button id="act" class="primary" disabled>Interact</button><div class="pad" aria-label="Swim directions"><button data-dir="u" aria-label="Swim up">↑</button><button data-dir="l" aria-label="Swim left">←</button><button data-dir="d" aria-label="Swim down">↓</button><button data-dir="r" aria-label="Swim right">→</button></div></div>
-<details><summary>Dive manual &amp; chart legend</summary><ul>
-<li><b>Divers A and B</b> share one air tank. Stay within three squares of each other to conserve air. Distance is counted horizontally and vertically.</li>
-<li><b>White pearls</b> are worth one. Stand on one and interact to collect it. Each diver can carry three points.</li>
-<li><b>Gold relics</b> are worth three. One diver with an empty pack stands on the relic, the other stays on it or beside it, then the first interacts.</li>
-<li><b>Blue bubbles</b> restore 22 air when collected. Orange vents flash before erupting. Move clear when they glow. Dark reefs block swimming.</li>
-<li><b>The green dock</b> banks your cargo when you interact. Bank the quota and return both divers to either dock square. Complete three wrecks before you run out of air.</li>
-</ul></details><footer>Hello Sandy · Soundings on callumhinchcliffe.com</footer></main>
-<script>
-'use strict';
-const $=id=>document.getElementById(id);
-const W=13,H=7,at=(x,y)=>y*W+x,xy=i=>[i%W,Math.floor(i/W)];
-const dist=(a,b)=>Math.abs(a%W-b%W)+Math.abs(Math.floor(a/W)-Math.floor(b/W));
-const dirs={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]};
-const docks=[at(1,3),at(1,4)];
-const maps=[
- ['.............','..#..o..#..o.','.o#...~...R..','.....#...#...','....B#..o....','..o...~..#...','.........o...'],
- ['.....#...o...','..o..#..~..R.','...#....#....','....~..o#..B.','...#..#...o..','..B#..#..~...','.....o....R..'],
- ['..o..#..o..R.','...#...~..#..','..~#.B..#....','.....#..#..o.','...#.~..o....','..o#...#..~R.','.....B...o...']
-];
-const quota=[4,5,6];
-let s=null,seat=0,peer=null,wire=null,isHost=false,room='',generation=0,lastMove=[0,0],clock=0,roomTimer;
-function level(n){const cells=maps[n].join('').split('');return {n,cells,pos:docks.slice(),bag:[0,0],points:0,air:100,elapsed:0,phase:'playing',msg:'Wreck '+(n+1)+' · bring home '+quota[n]+' salvage.'}}
-function vent(i){return (s.elapsed+i*0.37)%8}
-function operate(p,cmd){
- if(!s||s.phase!=='playing')return;
- const i=s.pos[p],j=s.pos[1-p],tile=s.cells[i];
- if(Object.hasOwn(dirs,cmd)){
-  if(performance.now()-lastMove[p]<120)return;
-  const [x,y]=xy(i),[dx,dy]=dirs[cmd],nx=x+dx,ny=y+dy;
-  if(nx<0||nx>=W||ny<0||ny>=H||s.cells[at(nx,ny)]==='#')return;
-  lastMove[p]=performance.now();s.pos[p]=at(nx,ny);
- }else if(cmd==='act'){
-  if(docks.includes(i)){s.points+=s.bag[p];s.bag[p]=0;s.msg='Cargo banked at the dock.'}
-  else if(tile==='B'){s.air=Math.min(100,s.air+22);s.cells[i]='.';s.msg='Air bubble recovered · +22 air'}
-  else if(tile==='o'&&s.bag[p]<3){s.bag[p]++;s.cells[i]='.';s.msg='Pearl recovered.'}
-  else if(tile==='R'&&dist(i,j)<=1&&!s.bag[p]){s.bag[p]=3;s.cells[i]='.';s.msg='Joint lift complete · return the relic to dock.'}
- }else return;
- if(s.points>=quota[s.n]&&s.pos.every(v=>docks.includes(v))){if(s.n===2){s.phase='won';s.msg='Expedition complete. Both divers made it home!'}else{s=level(s.n+1)}}
-}
-function tick(dt){if(!s||s.phase!=='playing')return;s.elapsed+=dt;
- const danger=s.pos.filter(i=>s.cells[i]==='~'&&vent(i)>=6).length;
- s.air=Math.max(0,s.air-dt*(.56+.11*s.n+(dist(...s.pos)>3?.58:0)+danger*3));
- if(s.air===0){s.phase='lost';s.msg='Out of air. Regroup and try a different route.'}}
-function hint(){const i=s.pos[seat],t=s.cells[i];if(s.phase!=='playing')return s.msg;
- if(s.points>=quota[s.n])return 'Quota reached · both divers return to dock.';
- if(docks.includes(i))return s.bag[seat]?'Interact to bank your cargo.':'Swim out to the white pearls or gold relics.';
- if(t==='R')return s.bag[seat]?'Bank your cargo first · a relic needs an empty pack.':dist(...s.pos)>1?'Bring your partner beside this relic.':'Interact now for a joint lift.';
- if(t==='B')return 'Interact to refill the shared tank.';
- if(t==='o')return s.bag[seat]===3?'Pack full · return to dock.':'Interact to collect this pearl.';
- return dist(...s.pos)>3?'Tether stretched · regroup to save air.':s.msg}
-const ctx=$('sea').getContext('2d'),step=58,ox=44,oy=47;
-function draw(){
- const p=s||preview,c=ctx;c.clearRect(0,0,840,456);c.fillStyle='#0d262d';c.fillRect(0,0,840,456);
- const point=i=>[ox+(i%W)*step+step/2,oy+Math.floor(i/W)*step+step/2];
- c.textAlign='center';c.textBaseline='middle';c.font='13px monospace';c.fillStyle='#91aaa5';
- for(let x=0;x<W;x++)c.fillText(String.fromCharCode(65+x),point(x)[0],27);
- for(let y=0;y<H;y++)c.fillText(String(y+1),23,point(y*W)[1]);
- p.cells.forEach((t,i)=>{const [x,y]=point(i);
- c.fillStyle=docks.includes(i)?'#23514a':t==='#'?'#203e44':'#123038';c.fillRect(x-28,y-28,56,56);
- c.strokeStyle='#344e52';c.lineWidth=1;
- if(t==='#'){for(let a=-16;a<=16;a+=8){c.beginPath();c.moveTo(x+a-6,y+8);c.lineTo(x+a+4,y-7);c.stroke()}}
- else if(docks.includes(i)){c.fillStyle='#85cbb1';c.font='11px monospace';c.fillText('DOCK',x,y+18)}
- else if(t==='~'){const phase=(p.elapsed+i*.37)%8;c.fillStyle=phase>=6?'#ff774c':phase>=4.6?'#e9ac60':'#9f795e';c.font='bold 25px monospace';c.fillText('≋',x,y)}
- else if(t==='R'){c.fillStyle='#ffd680';c.beginPath();c.moveTo(x,y-13);c.lineTo(x+10,y);c.lineTo(x,y+13);c.lineTo(x-10,y);c.closePath();c.fill();c.fillStyle='#906d3a';c.fillRect(x-1,y-6,2,12)}
- else if(t==='o'||t==='B'){c.beginPath();c.arc(x,y,t==='o'?6:10,0,7);c.fillStyle='#e2eee0';c.strokeStyle='#7dd8ea';c.lineWidth=3;t==='o'?c.fill():c.stroke();if(t==='B'){c.fillStyle='#7dd8ea';c.fillRect(x-5,y-1,10,2);c.fillRect(x-1,y-5,2,10)}}
- else{c.fillStyle='#446169';c.fillRect(x-1,y-1,2,2)}});
- const pts=p.pos.map(point);if(p.pos[0]===p.pos[1]){pts[0][0]-=11;pts[1][0]+=11}
- c.beginPath();c.moveTo(...pts[0]);c.lineTo(...pts[1]);c.setLineDash([4,5]);c.lineWidth=2;c.strokeStyle=dist(...p.pos)>3?'#fdaa73':'#8ae0cd';c.stroke();c.setLineDash([]);
- pts.forEach(([x,y],n)=>{c.fillStyle=n?'#ffac86':'#7ce2d4';c.beginPath();c.arc(x,y,13,0,7);c.fill();c.fillStyle='#123039';c.font='bold 16px monospace';c.fillText(n?'B':'A',x,y+1)});
- $('depth').textContent=(p.n+1)+' / 3';$('air').textContent=Math.ceil(p.air)+'%';$('score').textContent=p.points+' / '+quota[p.n];$('cargo').textContent=p.bag[seat]+' / 3';if(s)$('actionHint').textContent=hint();
- $('act').disabled=!s||!wire?.open;$('act').textContent=s&&s.phase!=='playing'?'Dive again':'Interact';
-}
-const preview=level(0);draw();
-const prefix='ch-soundings-v1-',alphabet='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-function message(v){$('status').textContent=v}
-function reset(note){generation++;clearTimeout(roomTimer);const old=peer;peer=null;wire=null;s=null;old?.end(true);seat=0;room='';for(const id of ['host','join','code'])$(id).hidden=false;
- $('copy').hidden=$('leave').hidden=true;$('act').disabled=true;$('actionHint').textContent='Meet at a gold relic to lift it together.';message(note);draw()}
-function startSession(host){
- const requested=$('code').value.trim().toUpperCase();if(!host&&!/^[A-Z2-9]{6}$/.test(requested)){message('Enter the six-character room code.');return}
- if(typeof mqtt==='undefined'){message('The connection service could not load. Refresh and try again.');return}
- reset('Opening the dive channel…');isHost=host;seat=host?0:1;
- room=host?Array.from(crypto.getRandomValues(new Uint8Array(6)),x=>alphabet[x%alphabet.length]).join(''):requested;
- const gen=generation,valid=()=>gen===generation;
- const id=crypto.randomUUID(),topic='soundings-ch/v2/'+room,role=host?'host':'guest',other=host?'guest':'host';
- let partner='',lastSeen=Date.now(),beat;
- for(const key of ['host','join','code'])$(key).hidden=true;$('leave').hidden=false;
- const client=mqtt.connect('wss://broker.emqx.io:8084/mqtt',{clientId:'snd'+id.slice(0,18),reconnectPeriod:0,connectTimeout:12000,keepalive:20,
- will:{topic:topic+'/'+role,payload:JSON.stringify({id,bye:true}),qos:0,retain:false}});
- peer=client;
- const send=(data,to=partner)=>{if(valid()&&client.connected)client.publish(topic+'/'+role,JSON.stringify({id,to,...data}),{qos:0,retain:false})};
- const stop=msg=>{if(valid()){clearInterval(beat);reset(msg)}};
- roomTimer=setTimeout(()=>stop('Could not reach a partner. Check the room code and try again.'),24000);
- function paired(sender){partner=sender;lastSeen=Date.now();clearTimeout(roomTimer);
- wire={open:true,send};message('Room '+room+' · You are diver '+(host?'A (mint)':'B (coral)'));draw()}
- client.on('connect',()=>client.subscribe(topic+'/'+other,{qos:0},err=>{
-  if(!valid())return;if(err){stop('Could not open the dive channel.');return}
-  if(host){clearTimeout(roomTimer);$('copy').hidden=false;message('Room '+room+' · waiting for your partner. Share the code or copy the invite.')}
-  else send({hello:true});
-  beat=setInterval(()=>{if(!valid()){clearInterval(beat);return}
-   if(partner&&Date.now()-lastSeen>30000){stop('Partner disconnected. Create or join a new dive.');return}
-   if(partner)send({ping:true});else if(!host)send({hello:true})},2000)
- }));
- client.on('message',(_,buf)=>{if(!valid()||buf.length>5000)return;let d;try{d=JSON.parse(buf.toString())}catch{return}
-  if(!d||typeof d.id!=='string'||d.id===id||(d.to&&d.to!==id))return;
-  if(host&&d.hello){
-   if(partner&&partner!==d.id){send({full:true},d.id);return}
-   if(!partner){s=level(0);clock=performance.now();paired(d.id)}send({welcome:true,state:s});return}
-  if(!host&&!partner&&d.full){stop('This dive already has two players.');return}
-  if(!host&&!partner&&d.welcome&&d.to===id&&d.state){paired(d.id)}
-  if(!partner||d.id!==partner)return;lastSeen=Date.now();
-  if(d.bye){stop('Partner left the dive. Create or join another room.');return}
-  if(host&&typeof d.cmd==='string'){if(d.cmd==='again'&&s.phase!=='playing'){s=level(0);clock=performance.now()}else operate(1,d.cmd);send({state:s})}
-  else if(!host&&d.state&&Array.isArray(d.state.cells)&&d.state.cells.length===W*H){s=d.state}
-  draw()
- });
- client.on('error',()=>stop('The relay could not connect. Try again or switch networks.'));
- client.on('close',()=>stop('The relay disconnected. Create or join a new dive.'));
-}
-function command(cmd){if(!s||!wire?.open)return;if(cmd==='act'&&s.phase!=='playing')cmd='again';
- if(isHost){if(cmd==='again'){s=level(0);clock=performance.now()}else operate(0,cmd);wire.send({state:s});draw()}else wire.send({cmd})}
-$('host').onclick=()=>startSession(true);$('join').onclick=()=>startSession(false);$('code').onkeydown=e=>{if(e.key==='Enter')startSession(false)};
-$('leave').onclick=()=>{wire?.send({bye:true});reset('You left the dive. Create or join another room.')};
-$('copy').onclick=async()=>{const u=new URL(location.href);u.hash='dive='+room;u.search='';try{await navigator.clipboard.writeText(u.href);message('Invite copied · room '+room)}catch{message('Share room code '+room+' with your partner.')}};
-$('act').onclick=()=>command('act');document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>command(b.dataset.dir));
-const keys={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r',w:'u',s:'d',a:'l',d:'r',' ':'act'};
-document.addEventListener('keydown',e=>{if(!s||e.target.tagName==='INPUT'||e.ctrlKey||e.metaKey||e.altKey)return;
- if(Object.hasOwn(keys,e.key)){e.preventDefault();command(keys[e.key])}});
-setInterval(()=>{if(!isHost||!s||!wire?.open)return;const now=performance.now();tick(Math.min(1,(now-clock)/1000));clock=now;wire.send({state:s});draw()},250);
-const invited=new URLSearchParams(location.hash.slice(1)).get('dive');if(invited&&/^[A-Z2-9]{6}$/.test(invited)){$('code').value=invited;message('Invitation to room '+invited+' · choose Join dive.')}
-</script></body></html>
+<body>
+  <main><h1>Hello Sandy</h1></main>
+</body>
+</html>

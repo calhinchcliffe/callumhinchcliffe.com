@@ -1,16 +1,159 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Callum Hinchcliffe</title>
-  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA81BMVEUAAAC4UqnbfTnlbp7t10j2ujrxo1na25Dv3V747in1ki7pXiPpb2TslIvTX+Hj2YaLvzDZ4iDy5w721TP4ygXVLQixHGePEodoJLi2YNWnLtKvF76732ShvDPV1w/2cwjQDQyXAxS1DQ/gKFHpHCtzCW2KCLiRRt/XB9jhEuTL6iz1TwTuMATnEgPaBwTSCSvlIcSXCdKvBNSX1hvw1Av5lQdxCZF0Cq2y1A75uAuTAi6OD1FUA3dyAi9WAkxTBpD5qAKxBCew2hl3ARlpBFRrkwZ8B9A7BJ48B33QLCqcUNxkIdPvUPC3LTSZZdvPbobDj6g86qZVAAAAAXRSTlMAQObYZgAAAgdJREFUOMvNktmSmkAUhhtFXEBnxEZwYxFFBIUBBVRQ0LhEHXXe/2ly2qksF0mu53QXRdX5+j8rQl/GqJ8/uX/4c3lEF+Aghv4rUCgwxVK5XGFZjmOqRI96atae3xf6tV7mG40GLrEsK7BctdqkRKlVQ1S71QGgWOz2ZL5cURRQULW+PtDznaHRHqGOOTYR1e12LfkJ2JPJ1NE01R28iaLhiaI/BmBmWVZ9jjEOwOsQwHXdphhGHphpmoi25EUdB8EymDjE+n13tYqHSWgQYPyGehY/n+NloAiCMHVUR1W11XqTJEmaRhCig2YLHi+XWaDYgg0xHHWraQRISRCfADsZZ1kW2JAiPFdVV/u23g9TAAzP90V0WMj8HBOF6ZQA7lZb70EfJAzfO6boQPwYZ1DkJwACm02Snk6p4ZumTxTmmCcSgqP2+wIoQBH776c0OkISJkkSFCBLkgMgZ3W7jUkNSWQYhkcAWf70k0YK6vmsxfEwjKIwDUXRJGXWIUagTGww4ey6+jbei3F4jCKjM4ZGzXY7AGAQdiVQzjoAui5KF+l6bBvtd+gDOvTqDQZGyTIVhrsN3BuXv7Tu0vXqtQEYwbhfaZphsiXDFHK5eMDddOpyuY+up+sd1Vq/Vo6mS7BKj8eDyz2QdKlR0ml0R+jx59rBvlafFxHXXXq+bP4GPv6/7l/afgBjq1pgifRiSgAAAABJRU5ErkJggg==">
-  <style>
-    body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: #f5f8ff; color: #172b51; }
-    h1 { margin: 1rem; font: 600 clamp(3rem, 9vw, 8rem)/1.1 system-ui, sans-serif; letter-spacing: -0.06em; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Callum Hinchcliffe’s weekly calendar for lunch, activities and hanging out in London.">
+<title>Come hang out · Callum Hinchcliffe</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAA81BMVEUAAAC4UqnbfTnlbp7t10j2ujrxo1na25Dv3V747in1ki7pXiPpb2TslIvTX+Hj2YaLvzDZ4iDy5w721TP4ygXVLQixHGePEodoJLi2YNWnLtKvF76732ShvDPV1w/2cwjQDQyXAxS1DQ/gKFHpHCtzCW2KCLiRRt/XB9jhEuTL6iz1TwTuMATnEgPaBwTSCSvlIcSXCdKvBNSX1hvw1Av5lQdxCZF0Cq2y1A75uAuTAi6OD1FUA3dyAi9WAkxTBpD5qAKxBCew2hl3ARlpBFRrkwZ8B9A7BJ48B33QLCqcUNxkIdPvUPC3LTSZZdvPbobDj6g86qZVAAAAAXRSTlMAQObYZgAAAgdJREFUOMvNktmSmkAUhhtFXEBnxEZwYxFFBIUBBVRQ0LhEHXXe/2ly2qksF0mu53QXRdX5+j8rQl/GqJ8/uX/4c3lEF+Aghv4rUCgwxVK5XGFZjmOqRI96atae3xf6tV7mG40GLrEsK7BctdqkRKlVQ1S71QGgWOz2ZL5cURRQULW+PtDznaHRHqGOOTYR1e12LfkJ2JPJ1NE01R28iaLhiaI/BmBmWVZ9jjEOwOsQwHXdphhGHphpmoi25EUdB8EymDjE+n13tYqHSWgQYPyGehY/n+NloAiCMHVUR1W11XqTJEmaRhCig2YLHi+XWaDYgg0xHHWraQRISRCfADsZZ1kW2JAiPFdVV/u23g9TAAzP90V0WMj8HBOF6ZQA7lZb70EfJAzfO6boQPwYZ1DkJwACm02Snk6p4ZumTxTmmCcSgqP2+wIoQBH776c0OkISJkkSFCBLkgMgZ3W7jUkNSWQYhkcAWf70k0YK6vmsxfEwjKIwDUXRJGXWIUagTGww4ey6+jbei3F4jCKjM4ZGzXY7AGAQdiVQzjoAui5KF+l6bBvtd+gDOvTqDQZGyTIVhrsN3BuXv7Tu0vXqtQEYwbhfaZphsiXDFHK5eMDddOpyuY+up+sd1Vq/Vo6mS7BKj8eDyz2QdKlR0ml0R+jx59rBvlafFxHXXXq+bP4GPv6/7l/afgBjq1pgifRiSgAAAABJRU5ErkJggg==">
+<style>
+:root{color-scheme:light;--ink:#233824;--quiet:#4f5b4c;--paper:#f8f7ef;--line:#dcded0;--green:#dfefd4;--rose:#f5e3df;--yellow:#f7ebcb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
+main{max-width:1400px;margin:auto;padding:clamp(18px,4vw,58px)}
+header{border-top:4px solid var(--ink);padding:16px 0 30px}
+.name{font-weight:750}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.05;margin:0}
+h1{font-size:clamp(2.65rem,6.6vw,6.25rem);letter-spacing:-.06em;margin:16px 0 10px}
+header p{font-size:clamp(1rem,2vw,1.3rem);margin:0}
+.toolbar,.nav,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.toolbar{justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
+h2{font-size:clamp(1.55rem,3vw,2.2rem)}
+.timezone,.empty,.location{color:var(--quiet)}
+button{font:inherit;cursor:pointer;border:1px solid #a1aa97;border-radius:6px;background:#fffdf6;color:var(--ink);padding:.35rem .6rem}
+button:hover{background:var(--green)}
+button:disabled{opacity:.55;cursor:default}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.18em}
+a:focus-visible,button:focus-visible{outline:3px solid #8d521d;outline-offset:3px}
+.legend{list-style:none;padding:0;margin:12px 0 14px;gap:.45rem .85rem;font-size:.875rem}
+.legend li{display:flex;align-items:center;gap:.35rem}
+.legend li::before{content:'';width:.8rem;height:.8rem;background:var(--tone);border-radius:3px;border:1px solid #817f6f}
+.busy{--tone:#ebece5}.free{--tone:var(--green)}.activity{--tone:var(--yellow)}.exception{--tone:var(--rose)}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fffdf7}
+.day{padding:10px;min-width:0}.day+.day{border-left:1px solid var(--line)}
+.day h3{margin:0 0 10px;padding:4px 0 9px;border-bottom:1px solid var(--line);font-size:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
+.day h3 time{font-weight:500;color:var(--quiet)}
+.day h3[aria-current] time{font-weight:750;text-decoration:underline;text-underline-offset:.2em}
+.event{background:var(--tone);border-radius:7px;padding:9px;margin-bottom:8px;overflow-wrap:anywhere}
+.event span,.event strong{display:block}
+.hours{font-size:.875rem;font-variant-numeric:tabular-nums;margin-bottom:3px;color:#3e4c3b}
+.location{font-size:.875rem;margin-top:2px}
+.event p{margin:.38em 0 0;font-size:.9rem;line-height:1.4}
+.empty{font-size:.9rem}
+.note{margin:10px 0 0;color:var(--quiet);font-size:.9rem}
+.ideas{border-top:1px solid var(--line);margin-top:24px;padding-top:12px}
+.ideas p{margin:.55em 0;max-width:84ch}
+@media(max-width:1000px){.calendar{grid-template-columns:repeat(5,minmax(0,1fr))}.day:nth-child(n+6){border-top:1px solid var(--line)}.day:nth-child(6){border-left:none}}
+@media(max-width:720px){.calendar{grid-template-columns:repeat(2,minmax(0,1fr))}.day:nth-child(n+3){border-top:1px solid var(--line)}.day:nth-child(odd){border-left:none}.day:nth-child(6){border-left:1px solid var(--line)}}
+@media(max-width:430px){.calendar{grid-template-columns:1fr}.day+.day{border-left:none!important;border-top:1px solid var(--line)}}
+</style>
 </head>
 <body>
-  <main><h1>Hello Sandy</h1></main>
+<main>
+<header>
+<div class="name">Callum Hinchcliffe</div>
+<h1>Come hang out with me! :D</h1>
+<p>Here's what I'll be doing, it would be awesome for you to join!</p>
+</header>
+<section aria-labelledby="week">
+<div class="toolbar">
+<div><h2 id="week" aria-live="polite">Weekly calendar</h2><span class="timezone">London time</span></div>
+<div class="nav"><button id="previous" type="button" aria-label="Previous week">← Week</button><button id="current" type="button">This week</button><button id="next" type="button" aria-label="Next week">Week →</button></div>
+</div>
+<ul class="legend" aria-label="Calendar legend"><li class="free">Available</li><li class="activity">Join me</li><li class="busy">Work</li><li class="exception">Unavailable</li></ul>
+<div id="calendar" class="calendar"></div>
+<p class="note">My regular week. Empty days have no availability listed. <button id="december" type="button">Fri 18 Dec 2026 · evening unavailable</button></p>
+<noscript><p>Enable JavaScript to view the calendar.</p></noscript>
+</section>
+<section class="ideas" aria-label="Things we could do together">
+<p><strong>For fun.</strong> I’m looking for people to practise Cuban salsa or another partner dance with. I’m a very beginner!</p>
+<p><strong>For evening or weekend work.</strong> Body doubling, accountability buddying or co-working for meditating, personal tasks, journalling, studying, etc.</p>
+</section>
+</main>
+<script>
+const dayMs = 86400000;
+const weekdays = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+const unavailableDate = '2026-12-18';
+const shortDate = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', timeZone:'UTC'});
+const londonDate = new Intl.DateTimeFormat('en-CA', {year:'numeric', month:'2-digit', day:'2-digit', timeZone:'Europe/London'});
+const today = Object.fromEntries(londonDate.formatToParts(new Date()).map(({type,value}) => [type,value]));
+const todayKey = [today.year,today.month,today.day].join('-');
+function monday(key) {
+  const day = new Date(key + 'T00:00:00Z');
+  return day.getTime() - ((day.getUTCDay() + 6) % 7) * dayMs;
+}
+const currentWeek = monday(todayKey);
+let week = currentWeek;
+const work = 'LISA (Shoreditch)';
+const shoreditch = 'Shoreditch / Old Street';
+const event = (time, title, location, kind, description, url) => ({time,title,location,kind,description,url});
+const evenings = {
+  1: [
+    event('19:00–20:00','Rabble','Shoreditch / Haggerston','activity','Silly and energetic running around games!','https://backoffice.bsport.io/m/Rabble%20London/6551/calendar/?isPreview=true&tabSelected=0'),
+    event('20:00–21:30','Available to hang out',shoreditch,'free')
+  ],
+  2: [
+    event('18:00–19:20','Quaker meeting','Westminster','activity',"Meditate, daydream or whatever. Also loads of Quakers I've met are awesome people. The meeting itself runs 18:15–19:00.",'https://westminsterquakers.org.uk/what-to-expect-at-a-quaker-meeting'),
+    event('19:30–21:30','Available to hang out',shoreditch,'free')
+  ],
+  3: [
+    event('19:00–20:00','Absolute beginners Cuban salsa','Shoreditch','activity',null,'https://www.salsateca.co.uk/cuban-salsa-thursdays-moorgate-liverpoolstreet'),
+    event('20:15–21:30','Available to hang out','Shoreditch','free')
+  ]
+};
+function dailyEvents(index, date) {
+  const entries = index < 5 ? [
+    event('Until 12:30','Work (unavailable)',work,'busy'),
+    event('12:30–13:00','Available for lunch','In or near LISA (Shoreditch)','free'),
+    event(index === 2 ? '13:00–18:00' : '13:00–18:30','Work (unavailable)',work,'busy')
+  ] : [];
+  entries.push(...(evenings[index] || []));
+  if (date === unavailableDate) entries.push(event('From 18:30','Evening unavailable',null,'exception'));
+  return entries;
+}
+const byId = id => document.getElementById(id);
+function element(tag, value, className) {
+  const node = document.createElement(tag);
+  if (value) node.textContent = value;
+  if (className) node.className = className;
+  return node;
+}
+function eventCard(entry) {
+  const card = element('div',null,'event ' + entry.kind);
+  const title = element('strong');
+  if (entry.url) {
+    const link = element('a',entry.title);
+    link.href = entry.url;
+    title.append(link);
+  } else title.textContent = entry.title;
+  card.append(element('span',entry.time,'hours'),title);
+  if (entry.location) card.append(element('span',entry.location,'location'));
+  if (entry.description) card.append(element('p',entry.description));
+  return card;
+}
+function render() {
+  const lastDay = new Date(week + 6 * dayMs);
+  byId('week').textContent = shortDate.formatRange(new Date(week),lastDay) + ' ' + lastDay.getUTCFullYear();
+  byId('current').disabled = week === currentWeek;
+  byId('calendar').replaceChildren(...weekdays.map((name,index) => {
+    const date = new Date(week + index * dayMs);
+    const dateKey = date.toISOString().slice(0,10);
+    const day = element('article',null,'day');
+    const heading = element('h3',name);
+    const label = element('time',shortDate.format(date));
+    label.dateTime = dateKey;
+    if (dateKey === todayKey) heading.setAttribute('aria-current','date');
+    heading.append(label);
+    const entries = dailyEvents(index,dateKey);
+    day.append(heading,...(entries.length ? entries.map(eventCard) : [element('p','No plans listed','empty')]));
+    return day;
+  }));
+}
+byId('previous').onclick = () => { week -= 7 * dayMs; render(); };
+byId('next').onclick = () => { week += 7 * dayMs; render(); };
+byId('current').onclick = () => { week = currentWeek; render(); };
+byId('december').onclick = () => { week = monday(unavailableDate); render(); };
+render();
+</script>
 </body>
 </html>

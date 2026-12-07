@@ -12,14 +12,13 @@
 body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 system-ui,sans-serif}
 main{max-width:1400px;margin:auto;padding:clamp(18px,4vw,58px)}
 header{border-top:4px solid var(--ink);padding:16px 0 30px}
-.name{font-weight:750}
 h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.05;margin:0}
 h1{font-size:clamp(2.65rem,6.6vw,6.25rem);letter-spacing:-.06em;margin:16px 0 10px}
 header p{font-size:clamp(1rem,2vw,1.3rem);margin:0}
 .toolbar,.nav,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
 .toolbar{justify-content:space-between;border-top:1px solid var(--line);padding-top:18px}
 h2{font-size:clamp(1.55rem,3vw,2.2rem)}
-.timezone,.empty,.location{color:var(--quiet)}
+.timezone,.location{color:var(--quiet)}
 button{font:inherit;cursor:pointer;border:1px solid #a1aa97;border-radius:6px;background:#fffdf6;color:var(--ink);padding:.35rem .6rem}
 button:hover{background:var(--green)}
 button:disabled{opacity:.55;cursor:default}
@@ -29,29 +28,26 @@ a:focus-visible,button:focus-visible{outline:3px solid #8d521d;outline-offset:3p
 .legend li{display:flex;align-items:center;gap:.35rem}
 .legend li::before{content:'';width:.8rem;height:.8rem;background:var(--tone);border-radius:3px;border:1px solid #817f6f}
 .busy{--tone:#ebece5}.free{--tone:var(--green)}.activity{--tone:var(--yellow)}.exception{--tone:var(--rose)}
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fffdf7}
-.day{padding:10px;min-width:0}.day+.day{border-left:1px solid var(--line)}
-.day h3{margin:0 0 10px;padding:4px 0 9px;border-bottom:1px solid var(--line);font-size:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
+.calendar-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fffdf7}
+.calendar{display:grid;min-width:1020px;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto auto auto auto repeat(7,minmax(8px,auto)) minmax(8px,auto)}
+.day{display:grid;grid-row:1 / -1;grid-template-rows:subgrid;padding:10px;min-width:0}.day+.day{border-left:1px solid var(--line)}
+.day h3{grid-row:1;margin:0 0 10px;padding:4px 0 9px;border-bottom:1px solid var(--line);font-size:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px}
 .day h3 time{font-weight:500;color:var(--quiet)}
 .day h3[aria-current] time{font-weight:750;text-decoration:underline;text-underline-offset:.2em}
-.event{background:var(--tone);border-radius:7px;padding:9px;margin-bottom:8px;overflow-wrap:anywhere}
+.event{align-self:stretch;background:var(--tone);border-radius:7px;padding:9px;margin-bottom:8px;overflow-wrap:anywhere}
 .event span,.event strong{display:block}
 .hours{font-size:.875rem;font-variant-numeric:tabular-nums;margin-bottom:3px;color:#3e4c3b}
 .location{font-size:.875rem;margin-top:2px}
 .event p{margin:.38em 0 0;font-size:.9rem;line-height:1.4}
-.empty{font-size:.9rem}
 .note{margin:10px 0 0;color:var(--quiet);font-size:.9rem}
 .ideas{border-top:1px solid var(--line);margin-top:24px;padding-top:12px}
 .ideas p{margin:.55em 0;max-width:84ch}
-@media(max-width:1000px){.calendar{grid-template-columns:repeat(5,minmax(0,1fr))}.day:nth-child(n+6){border-top:1px solid var(--line)}.day:nth-child(6){border-left:none}}
-@media(max-width:720px){.calendar{grid-template-columns:repeat(2,minmax(0,1fr))}.day:nth-child(n+3){border-top:1px solid var(--line)}.day:nth-child(odd){border-left:none}.day:nth-child(6){border-left:1px solid var(--line)}}
-@media(max-width:430px){.calendar{grid-template-columns:1fr}.day+.day{border-left:none!important;border-top:1px solid var(--line)}}
+@media(max-width:1050px){.calendar-scroll:focus-visible{outline:3px solid #8d521d;outline-offset:3px}}
 </style>
 </head>
 <body>
 <main>
 <header>
-<div class="name">Callum Hinchcliffe</div>
 <h1>Come hang out with me! :D</h1>
 <p>Here's what I'll be doing, it would be awesome for you to join!</p>
 </header>
@@ -61,8 +57,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #8d521d;outline-offset:3p
 <div class="nav"><button id="previous" type="button" aria-label="Previous week">← Week</button><button id="current" type="button">This week</button><button id="next" type="button" aria-label="Next week">Week →</button></div>
 </div>
 <ul class="legend" aria-label="Calendar legend"><li class="free">Available</li><li class="activity">Join me</li><li class="busy">Work</li><li class="exception">Unavailable</li></ul>
-<div id="calendar" class="calendar"></div>
-<p class="note">My regular week. Empty days have no availability listed. <button id="december" type="button">Fri 18 Dec 2026 · evening unavailable</button></p>
+<div class="calendar-scroll" tabindex="0" role="region" aria-label="Weekly schedule, scroll horizontally on narrow screens"><div id="calendar" class="calendar"></div></div>
+<p class="note">My regular week. <button id="december" type="button">Fri 18 Dec 2026 · evening unavailable</button></p>
 <noscript><p>Enable JavaScript to view the calendar.</p></noscript>
 </section>
 <section class="ideas" aria-label="Things we could do together">
@@ -86,29 +82,39 @@ const currentWeek = monday(todayKey);
 let week = currentWeek;
 const work = 'LISA (Shoreditch)';
 const shoreditch = 'Shoreditch / Old Street';
-const event = (time, title, location, kind, description, url) => ({time,title,location,kind,description,url});
+// Grid lines follow the calendar's time boundaries in order.
+const row = { morning:2, lunch:3, afternoon:4, six:5, halfSix:6, seven:7,
+  sevenTwenty:8, halfSeven:9, eight:10, eightFifteen:11, halfNine:12, end:13 };
+const event = (start, end, time, title, location, kind, description, url) =>
+  ({start,end,time,title,location,kind,description,url});
 const evenings = {
   1: [
-    event('19:00–20:00','Rabble','Shoreditch / Haggerston','activity','Silly and energetic running around games!','https://backoffice.bsport.io/m/Rabble%20London/6551/calendar/?isPreview=true&tabSelected=0'),
-    event('20:00–21:30','Available to hang out',shoreditch,'free')
+    event(row.seven,row.eight,'19:00–20:00','Rabble','Shoreditch / Haggerston','activity','Silly and energetic running around games!','https://backoffice.bsport.io/m/Rabble%20London/6551/calendar/?isPreview=true&tabSelected=0'),
+    event(row.eight,row.halfNine,'20:00–21:30','Available to hang out',shoreditch,'free')
   ],
   2: [
-    event('18:00–19:20','Quaker meeting','Westminster','activity',"Meditate, daydream or whatever. Also loads of Quakers I've met are awesome people. The meeting itself runs 18:15–19:00.",'https://westminsterquakers.org.uk/what-to-expect-at-a-quaker-meeting'),
-    event('19:30–21:30','Available to hang out',shoreditch,'free')
+    event(row.six,row.sevenTwenty,'18:00–19:20','Quaker meeting','Westminster','activity',"Meditate, daydream or whatever. Also loads of Quakers I've met are awesome people. The meeting itself runs 18:15–19:00.",'https://westminsterquakers.org.uk/what-to-expect-at-a-quaker-meeting'),
+    event(row.halfSeven,row.halfNine,'19:30–21:30','Available to hang out',shoreditch,'free')
   ],
   3: [
-    event('19:00–20:00','Absolute beginners Cuban salsa','Shoreditch','activity',null,'https://www.salsateca.co.uk/cuban-salsa-thursdays-moorgate-liverpoolstreet'),
-    event('20:15–21:30','Available to hang out','Shoreditch','free')
+    event(row.seven,row.eight,'19:00–20:00','Absolute beginners Cuban salsa','Shoreditch','activity',null,'https://www.salsateca.co.uk/cuban-salsa-thursdays-moorgate-liverpoolstreet'),
+    event(row.eightFifteen,row.halfNine,'20:15–21:30','Available to hang out','Shoreditch','free')
   ]
 };
 function dailyEvents(index, date) {
-  const entries = index < 5 ? [
-    event('Until 12:30','Work (unavailable)',work,'busy'),
-    event('12:30–13:00','Available for lunch','In or near LISA (Shoreditch)','free'),
-    event(index === 2 ? '13:00–18:00' : '13:00–18:30','Work (unavailable)',work,'busy')
-  ] : [];
-  entries.push(...(evenings[index] || []));
-  if (date === unavailableDate) entries.push(event('From 18:30','Evening unavailable',null,'exception'));
+  if (index === 5) return [event(row.morning,row.end,'All day','Available',null,'free')];
+  if (index === 6) return [
+    event(row.morning,row.lunch,'11:00–12:30','Quaker meeting','Quaker Court, Shoreditch, London EC1Y 8QQ','activity','Morning reserved.'),
+    event(row.lunch,row.end,'From 12:30','Available',null,'free')
+  ];
+  const workEnd = index === 2 ? row.six : row.halfSix;
+  const entries = [
+    event(row.morning,row.lunch,'Until 12:30','Work (unavailable)',work,'busy'),
+    event(row.lunch,row.afternoon,'12:30–13:00','Available for lunch','In or near LISA (Shoreditch)','free'),
+    event(row.afternoon,workEnd,index === 2 ? '13:00–18:00' : '13:00–18:30','Work (unavailable)',work,'busy'),
+    ...(evenings[index] || [])
+  ];
+  if (date === unavailableDate) entries.push(event(row.halfSix,row.end,'From 18:30','Evening unavailable',null,'exception'));
   return entries;
 }
 const byId = id => document.getElementById(id);
@@ -120,6 +126,7 @@ function element(tag, value, className) {
 }
 function eventCard(entry) {
   const card = element('div',null,'event ' + entry.kind);
+  card.style.gridRow = entry.start + ' / ' + entry.end;
   const title = element('strong');
   if (entry.url) {
     const link = element('a',entry.title);
@@ -144,8 +151,8 @@ function render() {
     label.dateTime = dateKey;
     if (dateKey === todayKey) heading.setAttribute('aria-current','date');
     heading.append(label);
-    const entries = dailyEvents(index,dateKey);
-    day.append(heading,...(entries.length ? entries.map(eventCard) : [element('p','No plans listed','empty')]));
+    day.style.gridColumn = index + 1;
+    day.append(heading,...dailyEvents(index,dateKey).map(eventCard));
     return day;
   }));
 }
